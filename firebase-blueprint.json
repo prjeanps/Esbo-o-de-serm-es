@@ -1,0 +1,221 @@
+{
+  "entities": {
+    "Sermon": {
+      "title": "Sermon",
+      "description": "Cloud-synced sermon outline authored by a user for preaching across devices.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the sermon."
+        },
+        "church": {
+          "type": "string",
+          "description": "Church or ministry name."
+        },
+        "date": {
+          "type": "string",
+          "description": "Date string for the preaching schedule."
+        },
+        "time": {
+          "type": "string",
+          "description": "Time string for the preaching schedule."
+        },
+        "location": {
+          "type": "string",
+          "description": "Location or temple name."
+        },
+        "scriptureText": {
+          "type": "string",
+          "description": "Base biblical scripture reference(s)."
+        },
+        "introduction": {
+          "type": "string",
+          "description": "Sermon introduction text."
+        },
+        "topics": {
+          "type": "array",
+          "description": "Ordered list of sermon topic objects (id, title, content)."
+        },
+        "conclusion": {
+          "type": "string",
+          "description": "Sermon conclusion text."
+        },
+        "appeal": {
+          "type": "string",
+          "description": "Altar call or final appeal text."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "church",
+        "date",
+        "time",
+        "location",
+        "scriptureText",
+        "introduction",
+        "topics",
+        "conclusion",
+        "appeal",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SecuritySettings": {
+      "title": "SecuritySettings",
+      "description": "Cloud-synced optional app access password settings for multi-device lock.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "lockEnabled": {
+          "type": "boolean",
+          "description": "Whether the personal access password lock is active."
+        },
+        "passwordHash": {
+          "type": "string",
+          "description": "SHA-256 hex digest of salted personal access password."
+        },
+        "passwordSalt": {
+          "type": "string",
+          "description": "Random hex salt used for password hashing."
+        },
+        "hint": {
+          "type": "string",
+          "description": "Optional reminder hint for the personal access password."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "lockEnabled",
+        "passwordHash",
+        "passwordSalt",
+        "hint",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkspaceState": {
+      "title": "WorkspaceState",
+      "description": "Cloud-synced cross-device active selection, navigation tab, Bible browser position, portal selection, and timer configuration.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "activeSermonId": {
+          "type": "string",
+          "description": "ID of the currently open sermon outline."
+        },
+        "selectedNavIndex": {
+          "type": "integer",
+          "description": "Active bottom navigation tab index (0..5)."
+        },
+        "bibleTab": {
+          "type": "integer",
+          "description": "Active tab index inside Bible study screen (0..2)."
+        },
+        "bibleSearchQuery": {
+          "type": "string",
+          "description": "Current Bible search filter query."
+        },
+        "bibleSelectedTheme": {
+          "type": "string",
+          "description": "Selected theme filter chip in Bible study screen."
+        },
+        "bibleSelectedBookId": {
+          "type": "string",
+          "description": "ID of currently opened Bible book, or empty."
+        },
+        "bibleSelectedChapter": {
+          "type": "integer",
+          "description": "Currently opened Bible chapter number, or 0."
+        },
+        "selectedPortalId": {
+          "type": "string",
+          "description": "Selected web portal identifier ('pregue_a_palavra' or 'rec_online')."
+        },
+        "portalCurrentUrl": {
+          "type": "string",
+          "description": "Current HTTPS URL viewed inside the Portais tab."
+        },
+        "timerMinutes": {
+          "type": "integer",
+          "description": "Configured Pulpit Timer duration in minutes (1..180)."
+        },
+        "deviceSessionId": {
+          "type": "string",
+          "description": "Ephemeral session ID of the device that wrote this state."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "activeSermonId",
+        "selectedNavIndex",
+        "bibleTab",
+        "bibleSearchQuery",
+        "bibleSelectedTheme",
+        "bibleSelectedBookId",
+        "bibleSelectedChapter",
+        "selectedPortalId",
+        "portalCurrentUrl",
+        "timerMinutes",
+        "deviceSessionId",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/sermons/{sermonId}": {
+      "schema": {
+        "$ref": "#/entities/Sermon"
+      },
+      "description": "User-owned sermons synchronized in real time across devices."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": {
+        "$ref": "#/entities/SecuritySettings"
+      },
+      "description": "User security ('security') and cross-device workspace state ('workspace') documents."
+    }
+  }
+}

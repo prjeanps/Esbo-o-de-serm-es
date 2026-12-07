@@ -1,0 +1,7 @@
+{
+  "name": "Estudos Bíblicos e Sermões",
+  "description": "Plataforma de estudos bíblicos, elaboração de sermões e exportação em PDF.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
